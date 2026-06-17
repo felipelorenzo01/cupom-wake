@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAKE · Seu cupom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F8F4EE;       /* off-white  */
+    --ink:#382A29;      /* marrom escuro */
+    --mid:#645A4E;      /* marrom médio  */
+    --sand:#C5B59E;     /* bege neutro   */
+    --card:#FCFAF5;
+    --line:#E7DECF;
+    --field:#FBF8F2;
+    --shadow:0 22px 55px -28px rgba(56,42,41,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Figtree',system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);
+    min-height:100dvh;display:flex;justify-content:center;
+    padding:22px 16px 40px;line-height:1.5;position:relative;overflow-x:hidden;
+  }
+  /* Padrão de ondas orgânicas (assinatura da marca) */
+  .waves{
+    position:fixed;inset:0;width:100%;height:100%;
+    z-index:0;pointer-events:none;opacity:.55;
+  }
+  .wrap{width:100%;max-width:440px;position:relative;z-index:1}
+
+  /* LOGO LOCKUP */
+  .logo{margin-bottom:22px}
+  .wordmark{
+    font-family:'Fredoka',sans-serif;font-weight:700;
+    font-size:30px;letter-spacing:.02em;color:var(--ink);line-height:1;
+  }
+  .tagline{
+    display:flex;justify-content:space-between;max-width:172px;
+    margin-top:4px;font-size:9.5px;font-weight:600;letter-spacing:.22em;
+    color:var(--mid);
+  }
+
+  /* HERO */
+  .hero{margin-bottom:18px}
+  .eyebrow{
+    display:inline-block;font-size:11px;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--mid);
+    border:1px solid var(--sand);padding:6px 14px;border-radius:999px;margin-bottom:16px;
+  }
+  h1{
+    font-family:'Fredoka',sans-serif;font-weight:700;
+    font-size:33px;line-height:1.08;letter-spacing:-.01em;color:var(--ink);
+    margin-bottom:10px;
+  }
+  h1 .script{
+    font-family:'Caveat',cursive;font-weight:700;font-size:46px;
+    color:var(--mid);line-height:.7;display:inline-block;
+  }
+  .hero p{color:var(--mid);font-size:15px;max-width:340px}
+
+  /* CARD / FORM */
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:22px;padding:22px;box-shadow:var(--shadow);
+  }
+  label{display:block;font-weight:600;font-size:13px;margin:0 0 6px 2px;color:var(--ink)}
+  .field{margin-bottom:14px}
+  input{
+    width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+    background:var(--field);border:1.5px solid var(--line);border-radius:12px;
+    padding:13px 14px;transition:border-color .15s, box-shadow .15s;
+  }
+  input::placeholder{color:#B9A98F}
+  input:focus{outline:none;border-color:var(--mid);box-shadow:0 0 0 4px rgba(100,90,78,.13)}
+  input.invalid{border-color:#B0413B;background:#FBF1EF}
+  .err{display:none;color:#9B3832;font-size:12px;margin:5px 2px 0;font-weight:500}
+  input.invalid ~ .err{display:block}
+
+  .consent{
+    display:flex;gap:10px;align-items:flex-start;margin:6px 0 18px;
+    font-size:12.5px;color:var(--mid);line-height:1.45;
+  }
+  .consent input{width:18px;height:18px;flex:0 0 auto;margin-top:1px;accent-color:var(--ink)}
+  .consent.invalid{color:#9B3832}
+
+  button.cta{
+    width:100%;cursor:pointer;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;
+    color:var(--bg);border:none;border-radius:13px;padding:15px;background:var(--ink);
+    box-shadow:0 12px 26px -12px rgba(56,42,41,.75);
+    transition:background .15s, transform .12s;
+  }
+  button.cta:hover{background:#4A3735}
+  button.cta:active{transform:translateY(1px)}
+  .foot{text-align:center;font-size:11.5px;color:var(--sand);margin-top:14px;font-weight:500}
+  .opt{color:var(--sand);font-weight:500}
+  .notice{font-size:11px;color:var(--mid);line-height:1.4;margin-top:11px;text-align:center;opacity:.85}
+
+  /* COUPON TICKET */
+  .ticket-stage{display:none}
+  .ticket-stage.show{display:block;animation:pop .45s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+
+  .done-head{text-align:center;margin-bottom:16px}
+  .done-head .cup{color:var(--ink);margin:0 auto 10px;display:block;width:46px;height:46px}
+  .done-head h2{font-family:'Fredoka',sans-serif;font-size:25px;font-weight:600;color:var(--ink)}
+  .done-head p{color:var(--mid);font-size:14px;margin-top:4px}
+
+  .ticket{
+    position:relative;background:var(--ink);border-radius:20px;color:var(--bg);
+    padding:24px;text-align:center;overflow:hidden;
+    box-shadow:0 22px 48px -20px rgba(56,42,41,.85);
+  }
+  .ticket::before,.ticket::after{
+    content:"";position:absolute;width:26px;height:26px;border-radius:50%;
+    background:var(--bg);top:53%;transform:translateY(-50%);
+  }
+  .ticket::before{left:-13px}
+  .ticket::after{right:-13px}
+  .t-tag{
+    font-size:9.5px;font-weight:600;letter-spacing:.24em;color:var(--sand);
+    margin-bottom:14px;
+  }
+  .offer{font-family:'Fredoka',sans-serif;font-weight:600;font-size:21px;line-height:1.15}
+  .offer .script{font-family:'Caveat',cursive;font-size:34px;color:var(--sand);font-weight:700}
+  .perf{border-top:2px dashed rgba(197,181,158,.55);margin:18px -4px}
+  .code-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand)}
+  .code{font-family:'Fredoka',sans-serif;font-weight:700;font-size:29px;letter-spacing:.03em;margin-top:4px}
+  .valid{font-size:12.5px;color:var(--sand);margin-top:12px}
+
+  .resgate{
+    background:var(--card);border:1.5px dashed var(--sand);border-radius:15px;
+    padding:14px 16px;margin-top:16px;display:flex;gap:11px;align-items:flex-start;
+    font-size:13.5px;color:var(--ink);line-height:1.45;
+  }
+  .resgate svg{flex:0 0 auto;color:var(--mid)}
+  .resgate b{color:var(--mid)}
+
+  @media (prefers-reduced-motion: reduce){.ticket-stage.show{animation:none}}
+</style>
+</head>
+<body>
+  <!-- padrão de ondas -->
+  <svg class="waves" viewBox="0 0 440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#EAE0D0" stroke-width="11" stroke-linecap="round">
+      <path d="M-40 120 C 90 60, 150 200, 280 140 S 480 80, 560 170"/>
+      <path d="M-40 200 C 90 140, 150 280, 280 220 S 480 160, 560 250"/>
+      <path d="M-40 700 C 90 640, 150 780, 280 720 S 480 660, 560 750"/>
+      <path d="M-40 780 C 90 720, 150 860, 280 800 S 480 740, 560 830"/>
+      <path d="M-40 460 C 110 410, 170 540, 300 480 S 500 430, 560 510"/>
+    </g>
+  </svg>
+
+  <main class="wrap">
+    <div class="logo">
+      <div class="wordmark">WAKE</div>
+      <div class="tagline"><span>REAL FOOD</span><span>REAL ENERGY</span></div>
+    </div>
+
+    <!-- ETAPA 1: FORM -->
+    <section id="formStage">
+      <div class="hero">
+        <span class="eyebrow">Cupom de boas-vindas</span>
+        <h1>Compre 1 smoothie e leve<br>outro do mesmo sabor<br><span class="script">por nossa conta</span></h1>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label for="nome">Seu nome</label>
+          <input id="nome" type="text" autocomplete="given-name" placeholder="Como a gente te chama?">
+          <span class="err">Conta pra gente seu nome.</span>
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com">
+          <span class="err">Confere se o e-mail está certinho.</span>
+        </div>
+        <div class="field">
+          <label for="tel">WhatsApp</label>
+          <input id="tel" type="tel" autocomplete="tel" inputmode="numeric" placeholder="(00) 00000-0000" maxlength="15">
+          <span class="err">Coloca um telefone com DDD.</span>
+        </div>
+        <div class="field">
+          <label for="nasc">Data de nascimento <span class="opt">(opcional)</span></label>
+          <input id="nasc" type="date">
+        </div>
+
+        <button class="cta" id="gerar">Gerar meu cupom</button>
+        <p class="notice">Ao gerar seu cupom, você concorda em receber contato e novidades da WAKE, conforme a LGPD.</p>
+        <p class="foot">1 cupom por pessoa</p>
+      </div>
+    </section>
+
+    <!-- ETAPA 2: CUPOM -->
+    <section id="ticketStage" class="ticket-stage" aria-live="polite">
+      <div class="done-head">
+        <!-- copo de smoothie monoline (estilo ilustração da marca) -->
+        <svg class="cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.5 8h11l-1.1 11a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8L6.5 8Z"/>
+          <path d="M5.5 8h13"/>
+          <path d="M9 12c2 1 4 1 6 0"/>
+          <path d="M14 8l2.6-4.8"/>
+          <path d="M15.4 3.4l2.2.7"/>
+        </svg>
+        <h2 id="greet">Toma aqui, seu cupom!</h2>
+        <p>Tira um print desta tela pra usar na loja.</p>
+      </div>
+
+      <div class="ticket" id="ticketCard">
+        <div class="t-tag">REAL FOOD · REAL ENERGY</div>
+        <div class="offer">1 smoothie + 1 do mesmo sabor<br><span class="script">por nossa conta</span></div>
+        <div class="perf"></div>
+        <div class="code-label">Código do cupom</div>
+        <div class="code" id="code">WAKE-000000</div>
+        <div class="valid" id="valid">Válido até 00/00/0000</div>
+      </div>
+
+      <div class="resgate">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L19 6h0a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z"/>
+          <circle cx="12" cy="12.5" r="3.5"/>
+        </svg>
+        <span>Mostre o <b>print deste cupom</b> no balcão WAKE pra resgatar. Sem print, sem grátis 😉</span>
+      </div>
+    </section>
+  </main>
+
+<script>
+  // ===== CONFIG =====
+  const VALIDADE = "30/06/2026";   // validade fixa de todos os cupons
+  const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbyfN4uD9fQfvrfZOiLJuCypTahhCxFK2xSrXephXv8VFTi4ZtzL_yORSbYqqtctYtM1HQ/exec";   // cole aqui a URL /exec do Apps Script (Google Sheets)
+  // ==================
+  const $ = s => document.querySelector(s);
+
+  // Máscara de telefone BR
+  $("#tel").addEventListener("input", e => {
+    let v = e.target.value.replace(/\D/g,"").slice(0,11);
+    if (v.length > 6)      v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+    else if (v.length > 2) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+    else if (v.length > 0) v = `(${v}`;
+    e.target.value = v;
+  });
+
+  const markValid = (el, ok) => { el.classList.toggle("invalid", !ok); return ok; };
+
+  function validar(){
+    const nome=$("#nome"), email=$("#email"), tel=$("#tel");
+    let ok = true;
+    ok = markValid(nome,  nome.value.trim().length >= 2) && ok;
+    ok = markValid(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) && ok;
+    ok = markValid(tel,   tel.value.replace(/\D/g,"").length >= 10) && ok;
+    return ok;
+  }
+
+  const gerarCodigo = () => "WAKE-" + Math.floor(100000 + Math.random()*900000);
+  function dataValidade(){ return VALIDADE; }
+
+  $("#gerar").addEventListener("click", async () => {
+    if (!validar()) return;
+    const dados = {
+      nome:$("#nome").value.trim(), email:$("#email").value.trim(),
+      telefone:$("#tel").value.trim(), nascimento:$("#nasc").value,
+      cupom:gerarCodigo(), gerado_em:new Date().toISOString()
+    };
+
+    // Salva o lead na planilha (Google Sheets via Apps Script)
+    const btn = $("#gerar");
+    if (SHEET_ENDPOINT) {
+      btn.disabled = true;
+      btn.textContent = "Gerando...";
+      try {
+        await fetch(SHEET_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(dados),
+          keepalive: true
+        });
+      } catch (err) {
+        console.error("Falha ao salvar o lead:", err);
+      }
+      btn.disabled = false;
+      btn.textContent = "Gerar meu cupom";
+    }
+
+    $("#greet").textContent = `Toma aqui, ${dados.nome.split(" ")[0]}!`;
+    $("#code").textContent  = dados.cupom;
+    $("#valid").textContent = "Válido até " + dataValidade();
+    $("#formStage").style.display = "none";
+    $("#ticketStage").classList.add("show");
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+</script>
+</body>
+</html>
